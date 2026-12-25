@@ -1,0 +1,36 @@
+$kind: http-request
+url: "{{base_url}}/api/creator/media"
+method: POST
+headers:
+  Accept: application/json
+  Authorization: Bearer {{creator_token}}
+body:
+  type: formdata
+  content:
+    - type: text
+      key: title
+      value: Interstellar
+    - type: text
+      key: type
+      value: movie
+    - type: text
+      key: genre
+      value: Sci-Fi
+    - type: text
+      key: duration_minutes
+      value: "169"
+    - type: text
+      key: release_year
+      value: "2014"
+    - type: file
+      key: thumbnail
+      src: ""
+scripts:
+  - type: afterResponse
+    code: |-
+      const res = pm.response.json();
+      if (res.data && res.data.id) {
+          pm.collectionVariables.set('media_id', res.data.id);
+      }
+    language: text/javascript
+order: 4000

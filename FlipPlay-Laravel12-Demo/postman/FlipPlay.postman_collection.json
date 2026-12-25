@@ -1,0 +1,194 @@
+{
+  "info": {
+    "name": "FlipPlay Laravel 12 API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "Media - List",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/media"
+      }
+    },
+    {
+      "name": "Media - Search",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/media?search=inter"
+      }
+    },
+    {
+      "name": "Media - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Interstellar\",\n  \"type\": \"movie\",\n  \"genre\": \"Sci-Fi\",\n  \"duration_minutes\": 169,\n  \"release_year\": 2014\n}"
+        },
+        "url": "{{base_url}}/media"
+      }
+    },
+    {
+      "name": "Media - Show ID 1",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/media/1"
+      }
+    },
+    {
+      "name": "Media - Update ID 1",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Interstellar Updated\"\n}"
+        },
+        "url": "{{base_url}}/media/1"
+      }
+    },
+    {
+      "name": "User - List",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/users"
+      }
+    },
+    {
+      "name": "User - Collection",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/users/1/collection"
+      }
+    },
+    {
+      "name": "Collection - Attach",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/users/1/collection/1"
+      }
+    },
+    {
+      "name": "Collection - Duplicate Attach (expect 409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/users/1/collection/1"
+      }
+    },
+    {
+      "name": "Collection - Detach",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/users/1/collection/1"
+      }
+    },
+    {
+      "name": "Media - Invalid Create (expect 422)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"type\": \"movie\",\n  \"genre\": \"Drama\",\n  \"duration_minutes\": 100,\n  \"release_year\": 2024\n}"
+        },
+        "url": "{{base_url}}/media"
+      }
+    },
+    {
+      "name": "Media - Delete ID 1",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/media/1"
+      }
+    }
+  ]
+}

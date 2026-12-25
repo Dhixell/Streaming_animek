@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{base_url}}/api/creator/media"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{user_token}}
+body:
+  type: text
+  content: |-
+    {
+      "title": "Blocked Film",
+      "type": "movie",
+      "genre": "Action",
+      "duration_minutes": 110,
+      "release_year": 2025
+    }
+order: 3000

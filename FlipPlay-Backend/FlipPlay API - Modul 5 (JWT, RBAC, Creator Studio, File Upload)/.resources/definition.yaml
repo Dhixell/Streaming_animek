@@ -1,0 +1,7 @@
+$kind: collection
+description: "Koleksi pengujian lengkap untuk FlipPlay API Modul 5: JWT Auth, Middleware & Proteksi Route, RBAC (user & creator), Creator Studio CRUD, dan File Upload (disk public)."
+variables:
+  base_url: http://127.0.0.1:8000
+  user_token: ""
+  creator_token: ""
+  media_id: "1"

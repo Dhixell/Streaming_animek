@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{base_url}}/api/users/2/media/1"
+method: POST
+headers:
+  Accept: application/json
+  Authorization: Bearer {{user_token}}
+order: 2000

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlipPlay - Katalog Konten</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand">Flip<span>Play</span></a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">Beranda</a>
+                <a href="creator.html" id="creator-studio-menu" class="nav-link hidden">Creator Studio</a>
+                <span id="nav-user-badge" class="user-badge hidden"></span>
+                <a href="login.html" id="nav-login" class="nav-link">Login</a>
+                <a href="register.html" id="nav-register" class="nav-link">Register</a>
+                <button type="button" id="btn-logout" class="btn btn-secondary btn-sm hidden">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <div>
+                <h1>Katalog FlipPlay</h1>
+                <p class="subtitle">Daftar film dan musik terbaru dari para creator.</p>
+            </div>
+        </div>
+
+        <div class="filter-bar">
+            <input type="text" id="search-input" placeholder="Cari judul atau genre...">
+            <select id="type-filter">
+                <option value="all">Semua Tipe</option>
+                <option value="movie">Movie</option>
+                <option value="music">Music</option>
+            </select>
+        </div>
+
+        <div id="media-error" class="alert hidden"></div>
+
+        <div id="media-loading" class="loading-box hidden">
+            <div class="spinner"></div>
+            <span>Memuat konten FlipPlay...</span>
+        </div>
+
+        <section id="media-grid" class="media-grid"></section>
+    </main>
+
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

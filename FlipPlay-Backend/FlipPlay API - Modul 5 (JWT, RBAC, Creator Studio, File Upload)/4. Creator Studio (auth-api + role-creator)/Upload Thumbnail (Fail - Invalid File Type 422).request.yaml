@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{base_url}}/api/creator/media/{{media_id}}/thumbnail"
+method: POST
+headers:
+  Accept: application/json
+  Authorization: Bearer {{creator_token}}
+body:
+  type: formdata
+  content:
+    - type: file
+      key: thumbnail
+      src: ""
+order: 8000

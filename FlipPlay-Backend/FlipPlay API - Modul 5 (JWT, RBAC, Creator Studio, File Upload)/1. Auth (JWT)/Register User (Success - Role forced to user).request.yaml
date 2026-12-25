@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{base_url}}/api/auth/register"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Pengguna Baru",
+      "email": "baru@flipplay.com",
+      "password": "password123",
+      "password_confirmation": "password123",
+      "role": "creator"
+    }
+order: 1000

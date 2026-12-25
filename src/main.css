@@ -1,0 +1,704 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-cinematic: 'Bebas Neue', sans-serif;
+  --color-ink: #050508;
+  --color-panel: #0c0c12;
+  --color-surface: #12121a;
+  --color-flip-orange: #ff640a;
+  --color-flip-red: #e50914;
+  --color-flip-amber: #f59e0b;
+}
+
+/* ==========================================================================
+   THEME VARIABLES - DARK CINEMATIC (NETFLIX + CRUNCHYROLL AESTHETICS)
+   ========================================================================== */
+:root {
+  color-scheme: dark;
+  --theme-ink: #050508;
+  --theme-panel: #0c0c12;
+  --theme-surface: #14141e;
+  --theme-border: rgba(255, 255, 255, 0.08);
+  --theme-border-card: rgba(255, 255, 255, 0.1);
+  --theme-text-main: #f8fafc;
+  --theme-text-muted: #94a3b8;
+  --theme-text-dim: #64748b;
+  --theme-header-bg: rgba(7, 7, 11, 0.82);
+  --theme-accent: #ff640a;
+  --theme-accent-glow: rgba(255, 100, 10, 0.35);
+  --theme-red: #e50914;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: #050508;
+}
+
+body {
+  min-width: 320px;
+  overflow-x: hidden;
+  background-color: #050508;
+  color: #f8fafc;
+  font-family: var(--font-sans);
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #ff640a;
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid #ff640a;
+  outline-offset: 3px;
+}
+
+/* Background helpers */
+.bg-ink {
+  background-color: #050508 !important;
+}
+
+.bg-panel {
+  background-color: #0c0c12 !important;
+}
+
+.font-cinematic {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.04em;
+}
+
+/* Cinematic Ambient Vignette & Spotlights */
+.ambient-glow-hero {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1200px;
+  height: 600px;
+  background: radial-gradient(ellipse at 50% 10%, rgba(255, 100, 10, 0.12) 0%, rgba(229, 9, 20, 0.06) 45%, transparent 75%);
+  pointer-events: none;
+  filter: blur(80px);
+  z-index: 0;
+}
+
+.ambient-glow-grid {
+  position: absolute;
+  top: 25%;
+  right: -5%;
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, rgba(255, 100, 10, 0.07) 0%, rgba(229, 9, 20, 0.04) 50%, transparent 70%);
+  pointer-events: none;
+  filter: blur(90px);
+  z-index: 0;
+}
+
+/* Skip link for accessibility */
+.skip-link {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  transform: translateY(-160%);
+  border-radius: 0.5rem;
+  background: #ff640a;
+  padding: 0.75rem 1rem;
+  color: #fff;
+  font-weight: 700;
+  transition: transform 160ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   NAVIGATION & HEADER (NETFLIX STYLE GLASS BAR)
+   ========================================================================== */
+header {
+  transition: background-color 260ms ease, border-color 260ms ease, backdrop-filter 260ms ease;
+}
+
+header.scrolled {
+  background-color: rgba(7, 7, 11, 0.96) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+}
+
+.nav-link {
+  color: #cbd5e1;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: all 180ms ease;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-link:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.nav-link.active {
+  color: #ff640a;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   BUTTONS (NETFLIX + CRUNCHYROLL TACTILE CINEMATIC STYLE)
+   ========================================================================== */
+.button {
+  display: inline-flex;
+  min-height: 2.85rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1.45rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+  cursor: pointer;
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+/* Crunchyroll Orange Primary */
+.button-primary {
+  background: linear-gradient(135deg, #ff640a 0%, #ea580c 100%);
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 24px -2px rgba(255, 100, 10, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.button-primary:hover {
+  background: linear-gradient(135deg, #ff7a29 0%, #f97316 100%);
+  color: #ffffff !important;
+  box-shadow: 0 6px 32px -2px rgba(255, 100, 10, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Netflix Style White Play Button */
+.button-netflix-play {
+  background: #ffffff;
+  color: #07070b !important;
+  border: 1px solid #ffffff;
+  font-weight: 800;
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.25);
+}
+
+.button-netflix-play:hover {
+  background: rgba(255, 255, 255, 0.88);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(255, 255, 255, 0.35);
+}
+
+/* Translucent Glass Secondary */
+.button-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(12px);
+}
+
+.button-secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   HERO BILLBOARD SECTION (CINEMATIC NETFLIX BILLBOARD)
+   ========================================================================== */
+.hero-billboard {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background-color: #050508;
+}
+
+.hero-backdrop-container {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-backdrop-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  filter: brightness(0.72) contrast(1.12);
+  transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1), transform 1200ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform: scale(1.02);
+}
+
+.hero-vignette-bottom {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #050508 0%, rgba(5, 5, 8, 0.85) 25%, rgba(5, 5, 8, 0.4) 60%, transparent 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-vignette-left {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, #050508 0%, rgba(5, 5, 8, 0.95) 35%, rgba(5, 5, 8, 0.5) 65%, transparent 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-vignette-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 180px;
+  background: linear-gradient(to bottom, rgba(5, 5, 8, 0.85) 0%, transparent 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   TOP 10 SHELF (NETFLIX ICONIC NUMBERED CAROUSEL)
+   ========================================================================== */
+.top10-shelf {
+  position: relative;
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 1.5rem 0.5rem 2rem 0.5rem;
+}
+
+.top10-shelf::-webkit-scrollbar {
+  display: none;
+}
+
+.top10-item {
+  position: relative;
+  flex: 0 0 240px;
+  display: flex;
+  align-items: flex-end;
+  height: 310px;
+  user-select: none;
+  cursor: pointer;
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 640px) {
+  .top10-item {
+    flex: 0 0 280px;
+    height: 350px;
+  }
+}
+
+.top10-item:hover {
+  transform: translateY(-8px) scale(1.03);
+  z-index: 10;
+}
+
+.top10-rank {
+  position: absolute;
+  left: -18px;
+  bottom: -22px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 11rem;
+  line-height: 0.8;
+  font-weight: 900;
+  color: #07070b;
+  -webkit-text-stroke: 3.5px #52525b;
+  text-shadow: 0 10px 24px rgba(0, 0, 0, 0.9);
+  z-index: 2;
+  pointer-events: none;
+  transition: color 250ms ease, -webkit-text-stroke-color 250ms ease;
+}
+
+.top10-item:hover .top10-rank {
+  -webkit-text-stroke-color: #ff640a;
+  color: rgba(255, 100, 10, 0.15);
+}
+
+.top10-card {
+  position: relative;
+  margin-left: auto;
+  width: 72%;
+  height: 100%;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0d0d14;
+  box-shadow: 0 14px 35px -8px rgba(0, 0, 0, 0.9);
+  z-index: 1;
+}
+
+.top10-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms ease;
+}
+
+.top10-item:hover .top10-card img {
+  transform: scale(1.08);
+}
+
+.top10-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(7, 7, 11, 0.95) 0%, rgba(7, 7, 11, 0.2) 50%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1rem;
+}
+
+/* ==========================================================================
+   THE VIBE GRID STYLES (CRUNCHYROLL + NETFLIX DISCOVERY)
+   ========================================================================== */
+.vibe-aura-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: all 180ms ease;
+  user-select: none;
+  backdrop-filter: blur(8px);
+}
+
+.vibe-aura-btn:hover {
+  background: rgba(255, 100, 10, 0.15);
+  border-color: rgba(255, 100, 10, 0.5);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.vibe-aura-btn.active {
+  background: linear-gradient(135deg, #ff640a 0%, #ea580c 100%) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 20px rgba(255, 100, 10, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+.vibe-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0d0d14;
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms ease, box-shadow 260ms ease;
+  position: relative;
+}
+
+.vibe-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 100, 10, 0.55);
+  box-shadow: 0 20px 42px -12px rgba(0, 0, 0, 0.95), 0 0 24px rgba(255, 100, 10, 0.2);
+}
+
+@keyframes vibe-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.vibe-skeleton {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.03) 25%, rgba(255, 255, 255, 0.08) 50%, rgba(255, 255, 255, 0.03) 75%);
+  background-size: 200% 100%;
+  animation: vibe-shimmer 1.6s infinite ease-in-out;
+}
+
+/* ==========================================================================
+   CATALOG CARDS (MINIMALIST MODERN 4 PILARS)
+   ========================================================================== */
+.catalog-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1.25rem;
+  background: #0c0c13;
+  transition: all 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.catalog-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 100, 10, 0.5);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.95), 0 0 20px rgba(255, 100, 10, 0.15);
+}
+
+.poster {
+  position: relative;
+  display: flex;
+  height: 240px;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding: 1.35rem;
+  background-color: #111119;
+}
+
+.poster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 400ms ease;
+}
+
+.catalog-card:hover .poster img {
+  transform: scale(1.08);
+}
+
+.poster::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(12, 12, 19, 0.98) 0%, rgba(12, 12, 19, 0.4) 60%, transparent 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.poster-label,
+.poster-title {
+  position: relative;
+  z-index: 2;
+  color: #ffffff !important;
+}
+
+.poster-label {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  opacity: 0.9;
+  margin-bottom: 0.25rem;
+}
+
+.poster-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.catalog-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+  color: #ff7a29;
+  font-size: 0.825rem;
+  font-weight: 700;
+  transition: all 180ms ease;
+}
+
+.catalog-link:hover {
+  color: #fff;
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   FEATURE CARDS (MINIMALIST BENTO)
+   ========================================================================== */
+.feature-bento-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1.25rem;
+  background: #0d0d14;
+  padding: 1.75rem;
+  backdrop-filter: blur(8px);
+  transition: all 220ms ease;
+}
+
+.feature-bento-card:hover {
+  border-color: rgba(255, 100, 10, 0.4);
+  background: #11111a;
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.85);
+}
+
+.feature-icon-badge {
+  display: inline-flex;
+  height: 2.75rem;
+  width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.85rem;
+  background: rgba(255, 100, 10, 0.14);
+  border: 1px solid rgba(255, 100, 10, 0.35);
+  color: #ff640a;
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin-bottom: 1.25rem;
+}
+
+/* ==========================================================================
+   CONTACT FORM
+   ========================================================================== */
+.contact-form {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1.25rem;
+  background: rgba(13, 13, 20, 0.8);
+  backdrop-filter: blur(14px);
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: all 200ms ease;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #d4d4d8;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.form-control {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.75rem;
+  background: #09090e;
+  padding: 0.85rem 1rem;
+  color: #fafafa;
+  font-size: 0.875rem;
+  transition: all 160ms ease;
+}
+
+.form-control::placeholder {
+  color: #52525b;
+}
+
+.form-control:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.form-control:focus {
+  border-color: #ff640a;
+  background: #0d0d14;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 100, 10, 0.25);
+}
+
+/* ==========================================================================
+   NETFLIX-STYLE CINEMATIC DETAIL & TRAILER MODAL
+   ========================================================================== */
+.cinematic-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 3, 5, 0.88);
+  backdrop-filter: blur(16px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cinematic-modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cinematic-modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 860px;
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: 1.5rem;
+  background: #0d0d14;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 60px -10px rgba(0, 0, 0, 0.98), 0 0 40px rgba(255, 100, 10, 0.15);
+  transform: scale(0.95) translateY(12px);
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  scrollbar-width: thin;
+  scrollbar-color: #27272a #0d0d14;
+}
+
+.cinematic-modal-backdrop.open .cinematic-modal-content {
+  transform: scale(1) translateY(0);
+}
+
+.cinematic-modal-close {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  background: rgba(10, 10, 15, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 20;
+  backdrop-filter: blur(8px);
+  transition: all 180ms ease;
+}
+
+.cinematic-modal-close:hover {
+  background: #ff640a;
+  border-color: #ff640a;
+  transform: scale(1.08);
+}
+
+/* ── SplashCursor WebGL Fluid Overlay ── */
+.splash-cursor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.splash-cursor canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0.65;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

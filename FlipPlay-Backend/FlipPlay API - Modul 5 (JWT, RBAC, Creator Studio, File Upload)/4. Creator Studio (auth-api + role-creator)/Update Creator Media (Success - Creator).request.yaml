@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{base_url}}/api/creator/media/{{media_id}}"
+method: PUT
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{creator_token}}
+body:
+  type: text
+  content: |-
+    {
+      "title": "Interstellar (Director Cut)",
+      "duration_minutes": 175
+    }
+order: 7000

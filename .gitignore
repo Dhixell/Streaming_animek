@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+vendor/
+**/vendor/
+**/node_modules/
+
+# Environment & Secrets
+.env
+**/.env
+!.env.example
+!**/.env.example
+.env.backup
+.env.production
+
+# Old unused locked skeleton folder
+FlipPlay-API/
+
+# Internal agent config
+.agents/
+skills-lock.json
+
+# Laravel runtime files
+**/storage/*.key
+**/storage/logs/*.log
+**/storage/framework/cache/*
+!**/storage/framework/cache/.gitignore
+**/storage/framework/sessions/*
+!**/storage/framework/sessions/.gitignore
+**/storage/framework/views/*
+!**/storage/framework/views/.gitignore
+**/storage/app/public/*
+!**/storage/app/public/.gitignore
+**/public/storage
+**/bootstrap/cache/*.php
+!**/bootstrap/cache/.gitignore
+
+# Testing & OS
+.phpunit.result.cache
+.DS_Store
+Thumbs.db
+*.log
